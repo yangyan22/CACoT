@@ -1,0 +1,102 @@
+# CACoT Configuration File
+
+# Project Configs
+project: mimic_cxr
+version: <VERSION_NAME>
+
+# Dataset Configs
+test: false
+validate: false
+dataset: mimic_cxr  # Choices: ['mimic_cxr', 'iu-xray']
+annotation: ./assets/dataset_26w/cot_train_temporal_removed_test_original.json
+base_dir: null  # Set via .env MIMIC_FILE_DIR or override on CLI
+prefetch_factor: 4
+ids_path: null
+use_history: true
+
+# Model Settings
+vision_model: microsoft/swin-base-patch4-window7-224
+llama_model: meta-llama/Llama-2-7b-chat-hf
+llm_r: 16
+llm_alpha: 16
+vis_r: 16
+vis_alpha: 16
+lora_dropout: 0.1
+global_only: false
+low_resource: false
+end_sym: <|eot_id|>
+bert_path: google-bert/bert-base-uncased
+
+# Training Config
+# Batch sizes
+batch_size: 4
+val_batch_size: 8
+test_batch_size: 8
+
+# Model configuration
+freeze_vm: false
+vis_use_lora: false
+llm_use_lora: true
+
+# Training parameters
+gradient_clip_val: 1
+max_length: 160
+min_new_tokens: 100
+max_new_tokens: 390
+repetition_penalty: 2.0
+length_penalty: 2.0
+num_workers: 8
+max_epochs: 8
+limit_val_batches: 1.0
+val_check_interval: 0.25
+num_sanity_val_steps: 2
+
+# CoT flags
+add_views: true
+add_cot: true
+add_disease: true
+add_structure: true
+structure_ordered: true
+add_severity: true
+add_probability: true
+use_region_priority: true
+use_structure_priority: false
+prob_merge: true
+severity_merge: true
+normal_last: true
+
+# Active learning flags
+calculate_entropy: false
+calculate_inconsistency: false
+active_learning: false
+segment_size: 0
+auto_merge: false
+
+# SavedModel Configs
+ckpt_file: null
+delta_file: null
+weights: [0.5, 0.5]
+scorer_types: [Bleu_4, CIDEr]
+
+# Learning Configs
+learning_rate: 0.0001
+
+# Decoding Settings
+beam_size: 2
+do_sample: false
+no_repeat_ngram_size: 2
+num_beam_groups: 1
+diversity_penalty: 0
+temperature: 0
+
+# Pytorch Lightning
+devices: null
+gpu_ids: null
+num_nodes: 1
+accelerator: gpu  # Choices: ["cpu", "gpu", "tpu", "ipu", "hpu", "mps"]
+strategy: deepspeed_stage_2
+precision: bf16-mixed
+limit_test_batches: 1.0
+limit_train_batches: 1.0
+every_n_train_steps: 0
+accumulate_grad_batches: 4
