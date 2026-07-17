@@ -1,0 +1,21 @@
+# Core
+python-dotenv>=1.0.0
+PyYAML>=6.0
+torch>=2.0.0
+lightning>=2.0.0
+transformers>=4.40.0
+peft>=0.10.0
+deepspeed>=0.14.0
+
+# Data & vision
+Pillow>=10.0.0
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Evaluation
+radgraph>=0.1.0
+RaTEScore
+tqdm>=4.65.0
+
+# Analysis (optional, for distribution scripts)
+matplotlib>=3.7.0

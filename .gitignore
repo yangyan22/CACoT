@@ -1,0 +1,8 @@
+**/assets/
+**/data/
+**/__pycache__/
+save/
+out/
+output/
+.env
+lightning_logs/
